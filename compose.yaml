@@ -1,0 +1,32 @@
+services:
+  mongodb:
+    image: mongo:9.0
+    container_name: mongodb
+    environment:
+      # Also tells Spring Boot's Docker Compose support which database to use.
+      MONGO_INITDB_DATABASE: custom
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - mongodb-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  # Only started with "--profile app", so that "./mvnw spring-boot:run" starts nothing but MongoDB.
+  mongomvc:
+    build: .
+    container_name: mongomvc
+    profiles: [app]
+    environment:
+      SPRING_MONGODB_URI: mongodb://mongodb:27017/custom
+    ports:
+      - "8080:8080"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+volumes:
+  mongodb-data:

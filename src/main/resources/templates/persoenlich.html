@@ -48,21 +48,19 @@
             </tr>
             <tr class="dark">
                 <td>E-Mail</td>
-                <td><a href="mailto:s.ehm@soeren-ehm.de" th:text="${person.getEMail()}">eMail</a></td>
+                <td><a href="#" th:href="|mailto:${person.getEMail()}|" th:text="${person.getEMail()}">eMail</a></td>
             </tr>
             <tr class="light">
                 <td>Jahrgang</td>
-                <td th:text="${#dates.format(person.birthDate, 'yyyy')}">YYYY</td>
+                <td th:text="${#temporals.format(person.birthDate, 'yyyy')}">YYYY</td>
             </tr>
         </table>
-        <!--/*@thymesVar id="errorMessage" type="java.lang.Exception"*/-->
-        <p th:text="${errorMessage}">Exception</p>
     </div>
 </section>
 <footer>
     <div class="container fp">
         <p>Online-Profil von Sören Ehm</p>
-        <p><a href="mailto:info@soeren-ehm.de" th:text="${person.getEMail()}">eMail</a></p>
+        <p><a href="#" th:href="|mailto:${person.getEMail()}|" th:text="${person.getEMail()}">eMail</a></p>
     </div>
 </footer>
 </body>
