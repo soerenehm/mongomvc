@@ -1,48 +1,36 @@
 ## Spring Boot MVC Application
 
-[![Build Status](https://travis-ci.org/soerenehm/mongomvc.svg?branch=master)](https://travis-ci.org/soerenehm/mongomvc.svg?branch=master)
+[![Build](https://github.com/soerenehm/mongomvc/actions/workflows/build.yml/badge.svg)](https://github.com/soerenehm/mongomvc/actions/workflows/build.yml)
 
-Thymeleaf template is filled at startup by document entities stored in mongodb database configured by application properties.
+A Thymeleaf template is filled with person documents stored in MongoDB. An empty database is filled with sample data at startup.
 
-Following dependencies are used: 
+### Requirements
 
-### Application
-- Web
-- MongoDB
-- Lombok
-- Thymeleaf
+- JDK 25 (Maven is downloaded by the included wrapper `./mvnw`)
+- Docker with Compose (provides MongoDB for development and for the integration tests)
 
-### Metrics
-- Activator [http://localhost:8080/actuator](http://localhost:8080/actuator)
-- HAL Browser [http://localhost:8080/browser/index.html#/actuator](http://localhost:8080/browser/index.html#/actuator)
+### Run
 
-### Development
-- Devtools
+| Command | Effect |
+| --- | --- |
+| `make run` | Runs the application locally and starts MongoDB automatically |
+| `make test` | Builds the project and runs all tests |
+| `./mvnw test` | Runs only the unit tests, without Docker |
+| `make up` | Runs the application and MongoDB in containers |
+| `make down` | Stops the containers, the data is kept |
 
-## Swagger
-- Swagger API [http://localhost:8080/v2/api-docs](http://localhost:8080/v2/api-docs)
+The application is available at [http://localhost:8080](http://localhost:8080).
 
- 
-### Use Docker Compose for creating Spring Boot Application with MongoDB
+To use another MongoDB, set `SPRING_MONGODB_URI`. For `make run`, also set `SPRING_DOCKER_COMPOSE_ENABLED=false`.
 
-In parent folder `make` creates two docker container named 
+### Endpoints
 
-* mongomvc (Spring Boot MVC Application)
+- Metrics: [http://localhost:8080/actuator](http://localhost:8080/actuator)
+- OpenAPI: [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs)
 
-* mongodb (MongoDB)
-
-and run tests afterwards.
-
-Attach to mongodb container:
+### Query the database
 
 ```sh-session
-$ docker exec -it mongodb bash 
+$ docker exec -it mongodb mongosh custom
+custom> db.persons.find()
 ```
-    
-and execute queries:
-
-```sh-session
-$ mongo # Starts mongo client
-$ use custom # Change database
-$ db.persons.find() # Execute query
-``` 

@@ -1,22 +1,15 @@
-include env_make
+.PHONY: run test up down
 
-all: build start test stop
-
-mvn-build:
-	mvn clean install -DskipTests
-
-build: mvn-build
-	cp ./target/$(FINAL_NAME) ./docker
-
-start: build
-	docker-compose up -d
-	rm ./docker/$(FINAL_NAME)
+# Local application, MongoDB is started automatically
+run:
+	./mvnw spring-boot:run
 
 test:
-	mvn clean test
+	./mvnw clean verify
 
-stop:
-	docker-compose down
+# Application and MongoDB in containers
+up:
+	docker compose --profile app up -d --build
 
-
-
+down:
+	docker compose --profile app down

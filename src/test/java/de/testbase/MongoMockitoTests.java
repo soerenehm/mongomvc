@@ -1,55 +1,79 @@
 package de.testbase;
 
-import de.testbase.domain.Address;
+import de.testbase.configuration.SampleDataInitializer;
 import de.testbase.domain.Person;
 import de.testbase.repository.PersonRepository;
+import de.testbase.service.PersonNotFoundException;
 import de.testbase.service.PersonService;
-import de.testbase.util.DateUtils;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.ExpectedException;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
-import static org.junit.Assert.assertEquals;
+import java.time.LocalDate;
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
+import static org.mockito.ArgumentMatchers.anyIterable;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@RunWith(SpringRunner.class)
-public class MongoMockitoTests {
+@ExtendWith(MockitoExtension.class)
+class MongoMockitoTests {
 
-    @Rule
-    public ExpectedException thrownException = ExpectedException.none();
-
-    @InjectMocks
-    private PersonService personService;
     @Mock
     private PersonRepository personRepository;
+    @InjectMocks
+    private PersonService personService;
+    @InjectMocks
+    private SampleDataInitializer sampleDataInitializer;
 
-    private Person person;
+    private final Person person =
+            new Person("Sören", "Ehm", LocalDate.of(1969, 9, 30), "soeren.ehm@example.com");
 
-    @Before
-    public void init() throws Exception {
-        person = new Person(
-                "Sören", "Ehm",
-                DateUtils.getDate("1969-09-30 00:00:00", DateUtils.DB_FORMAT_DATETIME),
-                "info@soeren-ehm.de");
+    @Test
+    void personFoundByLastName() {
+        when(personRepository.findByLastNameIgnoreCase("ehm")).thenReturn(Optional.of(person));
+
+        assertThat(personService.getPersonByLastName("ehm")).isSameAs(person);
     }
 
     @Test
-    public void personalFoundByLastName() throws Exception {
-        when(personRepository.findByLastNameIgnoreCase("ehm")).thenReturn(person);
-        assertEquals("Ehm", personService.getPersonByLastName("ehm").getLastName());
+    void personNotFoundByLastNameThrowsException() {
+        when(personRepository.findByLastNameIgnoreCase("unknown")).thenReturn(Optional.empty());
+
+        assertThatExceptionOfType(PersonNotFoundException.class)
+                .isThrownBy(() -> personService.getPersonByLastName("unknown"))
+                .withMessage("No person with lastname unknown found.");
     }
 
     @Test
-    public void personalNotFoundByLastNameThrowException() throws Exception {
-        thrownException.expect(Exception.class);
-        thrownException.expectMessage(String.format("No person with lastname %s found.", "unknown"));
+    void birthYearCoversWholeYear() {
+        when(personRepository.findByLastNameAndBirthDateBetween(
+                "Ehm", LocalDate.of(1969, 1, 1), LocalDate.of(1969, 12, 31))).thenReturn(Optional.of(person));
 
-        when(personRepository.findByLastNameIgnoreCase("ehm")).thenReturn(person);
-        String lastName = personService.getPersonByLastName("unknown").getLastName();
+        assertThat(personService.getPersonByLastNameAndBirthYear("Ehm", 1969)).isSameAs(person);
+    }
+
+    @Test
+    void sampleDataIsInsertedIntoEmptyDatabase() {
+        when(personRepository.count()).thenReturn(0L);
+
+        sampleDataInitializer.run(null);
+
+        verify(personRepository).saveAll(anyIterable());
+    }
+
+    @Test
+    void existingDataIsKept() {
+        when(personRepository.count()).thenReturn(1L);
+
+        sampleDataInitializer.run(null);
+
+        verify(personRepository, never()).deleteAll();
+        verify(personRepository, never()).saveAll(anyIterable());
     }
 }
