@@ -254,13 +254,6 @@ td {
     vertical-align: top
 }
 
-.my-image {
-    float: right;
-    border-style: double;
-    /* top right bottom left */
-    margin: 0px 0px 15px 20px;
-}
-
 section {
     padding-top: 42px;
     padding-bottom: 42px;
@@ -284,16 +277,4 @@ h3:before {
     margin-top: -48px;
     height: 48px;
     visibility: hidden;
-}
-
-.inline-druck {
-    display: inline-block;
-    width: 100%;
-}
-.inline-index {
-    display: inline-block;
-    width: 80%;
-}
-.inline {
-    display: inline-block;
 }

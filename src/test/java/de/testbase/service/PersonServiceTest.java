@@ -1,11 +1,7 @@
-package de.testbase;
+package de.testbase.service;
 
-import de.testbase.configuration.SampleDataInitializer;
 import de.testbase.domain.Person;
-import de.testbase.domain.ProfileEntry;
 import de.testbase.repository.PersonRepository;
-import de.testbase.service.PersonNotFoundException;
-import de.testbase.service.PersonService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -18,21 +14,15 @@ import java.util.Optional;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatExceptionOfType;
-import static org.assertj.core.api.Assertions.assertThatNullPointerException;
-import static org.mockito.ArgumentMatchers.anyIterable;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-class MongoMockitoTests {
+class PersonServiceTest {
 
     @Mock
     private PersonRepository personRepository;
     @InjectMocks
     private PersonService personService;
-    @InjectMocks
-    private SampleDataInitializer sampleDataInitializer;
 
     private final Person person =
             new Person("Sören", "Ehm", LocalDate.of(1969, 9, 30), "soeren.ehm@example.com");
@@ -60,31 +50,5 @@ class MongoMockitoTests {
                 .thenReturn(Optional.of(person));
 
         assertThat(personService.getPersonByLastNameAndBirthYear("Ehm", 1969)).isSameAs(person);
-    }
-
-    @Test
-    void sampleDataIsInsertedIntoEmptyDatabase() {
-        when(personRepository.count()).thenReturn(0L);
-
-        sampleDataInitializer.run(null);
-
-        verify(personRepository).saveAll(anyIterable());
-    }
-
-    @Test
-    void existingDataIsKept() {
-        when(personRepository.count()).thenReturn(1L);
-
-        sampleDataInitializer.run(null);
-
-        verify(personRepository, never()).deleteAll();
-        verify(personRepository, never()).saveAll(anyIterable());
-    }
-
-    @Test
-    void profileEntryNeedsStart() {
-        assertThatNullPointerException()
-                .isThrownBy(() -> new ProfileEntry(null, null, "Titel", "Firma", "Beschreibung"))
-                .withMessage("start must be set");
     }
 }
