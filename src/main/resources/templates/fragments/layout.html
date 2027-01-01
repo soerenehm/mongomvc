@@ -13,12 +13,12 @@
         <a href="#" th:href="@{/}" id="headerlogo">Online-Profil</a>
         <nav id="orientation">
             <ul>
-                <li th:classappend="${active == 'home'} ? 'active'"><a href="#" th:href="@{/}">Home</a></li>
-                <li th:classappend="${active == 'persoenlich'} ? 'active'"><a href="#" th:href="@{/persoenlich/{name}(name=${name})}">Persönliche Daten</a></li>
-                <li th:classappend="${active == 'beruf'} ? 'active'"><a href="#" th:href="@{/beruf/{name}(name=${name})}">Berufserfahrung</a></li>
-                <li th:classappend="${active == 'ausbildung'} ? 'active'"><a href="#" th:href="@{/ausbildung/{name}(name=${name})}">Ausbildung</a></li>
-                <li th:classappend="${active == 'projekte'} ? 'active'"><a href="#" th:href="@{/projekte/{name}(name=${name})}">Projekte</a></li>
-                <li th:classappend="${active == 'druck'} ? 'active'"><a href="#" th:href="@{/druck/{name}(name=${name})}">Druck</a></li>
+                <li th:classappend="${currentPage == 'home'} ? 'active'"><a href="#" th:href="@{/}">Home</a></li>
+                <li th:classappend="${currentPage == 'persoenlich'} ? 'active'"><a href="#" th:href="@{/persoenlich/{name}(name=${name})}">Persönliche Daten</a></li>
+                <li th:classappend="${currentPage == 'beruf'} ? 'active'"><a href="#" th:href="@{/beruf/{name}(name=${name})}">Berufserfahrung</a></li>
+                <li th:classappend="${currentPage == 'ausbildung'} ? 'active'"><a href="#" th:href="@{/ausbildung/{name}(name=${name})}">Ausbildung</a></li>
+                <li th:classappend="${currentPage == 'projekte'} ? 'active'"><a href="#" th:href="@{/projekte/{name}(name=${name})}">Projekte</a></li>
+                <li th:classappend="${currentPage == 'druck'} ? 'active'"><a href="#" th:href="@{/druck/{name}(name=${name})}">Druck</a></li>
             </ul>
         </nav>
         <a class="menue-button box-shadow-menu" href="#"></a>

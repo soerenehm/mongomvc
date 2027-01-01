@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import java.util.List;
 
 /**
- * The model attribute "active" names the menu item to highlight.
+ * The model attribute "currentPage" names the menu item to highlight.
  * springdoc only lists methods of a view controller that carry {@link Operation}.
  */
 @Controller
@@ -69,15 +69,15 @@ public class PersonalController {
         return page("druck", "druck", personService.getPersonByLastName(lastName), model);
     }
 
-    private static String entriesPage(String active, String title, Person person, List<ProfileEntry> entries,
+    private static String entriesPage(String currentPage, String title, Person person, List<ProfileEntry> entries,
                                       Model model) {
         model.addAttribute("title", title);
         model.addAttribute("entries", entries);
-        return page("eintraege", active, person, model);
+        return page("eintraege", currentPage, person, model);
     }
 
-    private static String page(String view, String active, Person person, Model model) {
-        model.addAttribute("active", active);
+    private static String page(String view, String currentPage, Person person, Model model) {
+        model.addAttribute("currentPage", currentPage);
         model.addAttribute("person", person);
         return view;
     }
