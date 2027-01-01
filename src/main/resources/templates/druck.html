@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="de">
+<head th:replace="~{fragments/layout :: head}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<section>
+    <div class="container">
+        <div th:replace="~{fragments/profil :: personalData(${person})}"></div>
+        <div th:replace="~{fragments/profil :: entries('Berufserfahrung', ${person.career})}"></div>
+        <div th:replace="~{fragments/profil :: entries('Ausbildung', ${person.education})}"></div>
+        <div th:replace="~{fragments/profil :: entries('Projekte', ${person.projects})}"></div>
+    </div>
+</section>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

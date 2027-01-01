@@ -2,6 +2,7 @@ package de.testbase.service;
 
 import de.testbase.domain.Person;
 import de.testbase.repository.PersonRepository;
+import org.springframework.data.domain.Range;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -25,7 +26,7 @@ public class PersonService {
     public Person getPersonByLastNameAndBirthYear(String lastName, int birthYear) {
         LocalDate firstDay = LocalDate.of(birthYear, Month.JANUARY, 1);
         LocalDate lastDay = LocalDate.of(birthYear, Month.DECEMBER, 31);
-        return personRepository.findByLastNameAndBirthDateBetween(lastName, firstDay, lastDay)
+        return personRepository.findByLastNameIgnoreCaseAndBirthDateBetween(lastName, Range.closed(firstDay, lastDay))
                 .orElseThrow(() -> new PersonNotFoundException(
                         "No person with lastname %s and birth year %d found.".formatted(lastName, birthYear)));
     }

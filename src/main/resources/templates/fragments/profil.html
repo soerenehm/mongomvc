@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="personalData(person)">
+    <h3>Persönliche Daten</h3>
+    <table>
+        <tr class="dark">
+            <td>Name</td>
+            <td>
+                <span th:text="${person.firstName}">Vorname</span>
+                <span th:text="${person.lastName}">Nachname</span>
+            </td>
+        </tr>
+        <tr class="light">
+            <td>Anschrift</td>
+            <td>
+                <div th:each="address : ${person.addresses}">
+                    <span th:text="${address.street}">Strasse</span><br/>
+                    <span th:text="${address.postalCode}">PLZ</span>
+                    <span th:text="${address.city}">Stadt</span>
+                </div>
+            </td>
+        </tr>
+        <tr class="dark">
+            <td>E-Mail</td>
+            <td><a href="#" th:href="|mailto:${person.getEMail()}|" th:text="${person.getEMail()}">eMail</a></td>
+        </tr>
+        <tr class="light">
+            <td>Jahrgang</td>
+            <td th:text="${#temporals.format(person.birthDate, 'yyyy')}">YYYY</td>
+        </tr>
+    </table>
+</div>
+<div th:fragment="entries(title, entries)">
+    <h3 th:text="${title}">Titel</h3>
+    <p th:if="${entries.isEmpty()}">Keine Einträge</p>
+    <table th:unless="${entries.isEmpty()}">
+        <tr th:each="entry, row : ${entries}" th:class="${row.odd} ? 'dark' : 'light'">
+            <td>
+                <span th:text="${#temporals.format(entry.start, 'MM/yyyy')}">MM/YYYY</span> –
+                <span th:text="${entry.end == null} ? 'heute' : ${#temporals.format(entry.end, 'MM/yyyy')}">MM/YYYY</span>
+            </td>
+            <td>
+                <strong th:text="${entry.title}">Titel</strong><br/>
+                <span th:text="${entry.organization}">Firma, Ort</span><br/>
+                <span th:text="${entry.description}">Beschreibung</span>
+            </td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>
