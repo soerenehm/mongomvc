@@ -30,7 +30,7 @@ Request flow: `PersonalController` → `PersonService` → `PersonRepository` (S
 - **Dates:** `MongoConfig` stores `LocalDate` as UTC midnight, so dates don't shift between JVM time zones.
 - **Routing:** `/` shows "Ehm"; all other pages are `/{page}/{lastName}`. `/persoenlich/{lastName}` takes an optional `year`. Last name lookups ignore case.
 - **Profile lists:** career, education and projects are `ProfileEntry` lists embedded in `Person`; its getters return them newest first. Documents stored before these lists existed show "Keine Einträge".
-- **Templates:** head, menu and footer are in `fragments/layout.html`, the content blocks in `fragments/profil.html`; `druck.html` combines all blocks. The model attribute `active` selects the highlighted menu item. Elements with the class `no-print` are hidden when printing.
+- **Templates:** head, menu and footer are in `fragments/layout.html`, the content blocks in `fragments/profil.html`; `druck.html` combines all blocks. The model attribute `currentPage` selects the highlighted menu item. Elements with the class `no-print` are hidden when printing.
 - **Errors:** `PersonNotFoundException` becomes a 404 in `ExceptionControllerAdvice`. All other errors go through Spring Boot's default handling; both render `error.html`.
 - **OpenAPI:** springdoc lists methods of the view controller only if they are annotated with `@Operation`.
 - `Person.getAddresses()` returns an unmodifiable set; add addresses with `person.add(...)`. In templates the email is read as `person.getEMail()`, not as a property.
