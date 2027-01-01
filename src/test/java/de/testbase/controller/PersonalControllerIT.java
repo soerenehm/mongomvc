@@ -1,6 +1,7 @@
-package de.testbase;
+package de.testbase.controller;
 
 import com.mongodb.client.MongoCollection;
+import de.testbase.TestcontainersConfiguration;
 import de.testbase.configuration.SampleDataInitializer;
 import de.testbase.domain.Person;
 import de.testbase.repository.PersonRepository;
@@ -34,7 +35,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
-class MongoMockMvcIT {
+class PersonalControllerIT {
 
     @Autowired
     private MockMvc mockMvc;

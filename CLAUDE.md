@@ -12,8 +12,8 @@ Requires JDK 25 and a running Docker daemon. Use the Maven wrapper; its version 
 ./mvnw spring-boot:run  # run on :8080, starts MongoDB via compose.yaml
 ./mvnw clean verify  # build, unit and integration tests
 ./mvnw test  # unit tests only, no Docker needed
-./mvnw test -Dtest=MongoMockitoTests#existingDataIsKept  # single unit test
-./mvnw verify -Dit.test=MongoMockMvcIT#defaultPersonIsShown  # single integration test (also runs the unit tests)
+./mvnw test -Dtest=PersonServiceTest#birthYearCoversWholeYear  # single unit test
+./mvnw verify -Dit.test=PersonalControllerIT#defaultPersonIsShown  # single integration test (also runs the unit tests)
 docker compose up -d --build mongomvc  # app and MongoDB in containers
 docker compose --profile app down  # stop them, the data is kept
 ```
