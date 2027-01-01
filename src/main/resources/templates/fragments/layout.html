@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Online-Profil von Sören Ehm</title>
+    <link rel="stylesheet" href="../../static/css/style.css" th:href="@{/css/style.css}"/>
+</head>
+<body>
+<!-- The error page has no person, its menu leads to the default person. -->
+<header id="nav-menue" class="no-print" th:fragment="header" th:with="name=${person?.lastName ?: 'Ehm'}">
+    <div class="container">
+        <a href="#" th:href="@{/}" id="headerlogo">Online-Profil</a>
+        <nav id="orientation">
+            <ul>
+                <li th:classappend="${active == 'home'} ? 'active'"><a href="#" th:href="@{/}">Home</a></li>
+                <li th:classappend="${active == 'persoenlich'} ? 'active'"><a href="#" th:href="@{/persoenlich/{name}(name=${name})}">Persönliche Daten</a></li>
+                <li th:classappend="${active == 'beruf'} ? 'active'"><a href="#" th:href="@{/beruf/{name}(name=${name})}">Berufserfahrung</a></li>
+                <li th:classappend="${active == 'ausbildung'} ? 'active'"><a href="#" th:href="@{/ausbildung/{name}(name=${name})}">Ausbildung</a></li>
+                <li th:classappend="${active == 'projekte'} ? 'active'"><a href="#" th:href="@{/projekte/{name}(name=${name})}">Projekte</a></li>
+                <li th:classappend="${active == 'druck'} ? 'active'"><a href="#" th:href="@{/druck/{name}(name=${name})}">Druck</a></li>
+            </ul>
+        </nav>
+        <a class="menue-button box-shadow-menu" href="#"></a>
+    </div>
+</header>
+<footer class="no-print" th:fragment="footer">
+    <div class="container fp">
+        <p>Online-Profil von Sören Ehm</p>
+        <p th:if="${person != null}"><a href="#" th:href="|mailto:${person.getEMail()}|" th:text="${person.getEMail()}">eMail</a></p>
+    </div>
+</footer>
+</body>
+</html>

@@ -1,19 +1,14 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Online-Profil von Sören Ehm</title>
-    <link rel="stylesheet" href="../static/css/style.css" th:href="@{/css/style.css}"/>
-</head>
+<html xmlns:th="http://www.thymeleaf.org" lang="de">
+<head th:replace="~{fragments/layout :: head}"></head>
 <body>
+<header th:replace="~{fragments/layout :: header}"></header>
 <section>
     <div class="container">
-        <h3>
-            Fehler <span th:text="${status}">Status</span>
-        </h3>
+        <h3>Fehler <span th:text="${status}">Status</span></h3>
         <p th:text="${message} ?: 'Die Seite konnte nicht angezeigt werden.'">Meldung</p>
     </div>
 </section>
+<footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>
